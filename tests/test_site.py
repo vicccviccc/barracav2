@@ -5,7 +5,7 @@ import sys
 import time
 from urllib.request import urlopen
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 URL = "http://127.0.0.1:8765/"
@@ -47,12 +47,12 @@ def main():
                 assert order.is_visible()
                 assert order.locator(".item").count() == 1
                 order.locator('[data-acao="mais"]').click()
-                assert order.locator(".item output").inner_text() == "2"
+                expect(order.locator(".item output")).to_have_text("2")
                 page.keyboard.press("Escape")
                 order.wait_for(state="hidden")
                 page.reload()
                 page.locator("header [data-abrir-pedido]").click()
-                assert order.locator(".item output").inner_text() == "2"
+                expect(order.locator(".item output")).to_have_text("2")
                 assert not errors, errors
                 print(f"{width}px: layout, teclado, produto, pedido e persistência OK", flush=True)
                 page.close()
