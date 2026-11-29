@@ -288,7 +288,7 @@
         if (!e.isIntersecting) return;
         $$(".aba", abas).forEach((a) => {
           const ativa = a.dataset.aba === e.target.id;
-          if (ativa) { a.setAttribute("aria-current", "true"); abas.scrollTo({ left: a.offsetLeft - 20, behavior: "smooth" }); }
+          if (ativa) { a.setAttribute("aria-current", "true"); abas.scrollTo({ left: a.offsetLeft - 20, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }); }
           else a.removeAttribute("aria-current");
         });
       });
@@ -515,7 +515,7 @@
     remover.addEventListener("click", () => acaoItem(it.id, "remover", () => {
       const r = cart.remover(it.id);
       if (r) requestAnimationFrame(() => {
-        avisar(nome + " removido", { acao: { rotulo: "Desfazer", fn: () => cart.restaurar(r.item, r.pos) } });
+        avisar(nome + " removido", { acao: { rotulo: "Desfazer", fn: () => { if (!cart.restaurar(r.item, r.pos)) avisar("Não foi possível restaurar o item: pedido cheio."); } } });
       });
     }));
 
