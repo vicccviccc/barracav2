@@ -46,8 +46,34 @@ def main():
                 order = page.locator("#dlg-pedido")
                 assert order.is_visible()
                 assert order.locator(".item").count() == 1
-                order.locator('[data-acao="mais"]').click()
-                expect(order.locator(".item output")).to_have_text("2")
+                # Registra os eventos reais para identificar cliques perdidos.
+                page.evaluate("""() => {
+                    window.eventosPedido = [];
+                    for (const tipo of ['pointerdown', 'pointerup', 'click']) {
+                        document.addEventListener(tipo, e => {
+                            const botao = e.target.closest?.('button');
+                            window.eventosPedido.push({
+                                tipo, alvo: e.target.tagName,
+                                acao: botao?.dataset.acao,
+                                texto: botao?.getAttribute('aria-label'),
+                                x: e.clientX, y: e.clientY,
+                                quantidade: BB.carrinho.quantidade(),
+                            });
+                        }, true);
+                    }
+                }""")
+                try:
+                    order.locator('[data-acao="mais"]').click()
+                    expect(order.locator(".item output")).to_have_text("2")
+                except Exception:
+                    print(f"Falha em {width}px: ", page.evaluate("""() => ({
+                        eventos: window.eventosPedido,
+                        quantidade: BB.carrinho.quantidade(),
+                        aberto: document.querySelector('#dlg-pedido').open,
+                        foco: document.activeElement?.outerHTML.slice(0, 200)
+                    })"""), flush=True)
+                    print("Erros JS:", errors, flush=True)
+                    raise
                 page.keyboard.press("Escape")
                 order.wait_for(state="hidden")
                 page.reload()
