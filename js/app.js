@@ -921,7 +921,7 @@
     // O painel não modal do celular também precisa fechar pelo teclado.
     document.addEventListener("keydown", (e) => {
       if (e.key !== "Escape" || e.defaultPrevented) return;
-      const abertos = $("dialog[open]");
+      const abertos = $$("dialog[open]");
       const d = abertos[abertos.length - 1];
       if (d && d.dataset.modoAbertura === "nao-modal") {
         e.preventDefault();
@@ -929,7 +929,7 @@
         if (d === dlgPedido) $(".btn-pedido")?.focus({ preventScroll: true });
       }
     });
-    $("dialog").forEach((d) => {
+    $$("dialog").forEach((d) => {
       d.addEventListener("click", (e) => { if (e.target === d) fechar(d); }); // clique fora fecha
       d.addEventListener("close", aoFechar);
     });
