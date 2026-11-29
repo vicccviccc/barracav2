@@ -13,3 +13,18 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/carrinho.test.cjs
+  navegador:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          node --check js/app.js
+          node --check js/carrinho.js
+      - run: |
+          python -m pip install playwright==1.52.0
+          python -m playwright install --with-deps chromium
+      - run: python tests/test_site.py
