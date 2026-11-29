@@ -34,6 +34,11 @@ window.BB = window.BB || {};
     return Number.isSafeInteger(numero) && numero >= 0 ? numero : 0;
   }
 
+  function quantidadeValida(valor) {
+    const numero = Number(valor);
+    return Number.isFinite(numero) ? Math.min(cfg.limiteQuantidade, Math.max(1, Math.floor(numero))) : 1;
+  }
+
   /* ---------- formatação ---------- */
   const formatador = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
   const moeda = (centavos) => formatador.format(centavos / 100);
@@ -105,7 +110,7 @@ window.BB = window.BB || {};
       .filter((x) => podeExtra.includes(x))
       .sort((a, c) => podeExtra.indexOf(a) - podeExtra.indexOf(c));
 
-    const qtd = Math.min(cfg.limiteQuantidade, Math.max(1, Math.floor(Number(b.qtd)) || 1));
+    const qtd = quantidadeValida(b.qtd);
     return { produtoId: p.id, opcaoId, removidos, extras, qtd, obs: limpar(b.obs, cfg.limiteObsItem) };
   }
 
@@ -187,7 +192,7 @@ window.BB = window.BB || {};
   function definirQtd(id, qtd) {
     const it = itens.find((i) => i.id === id);
     if (!it) return;
-    it.qtd = Math.min(cfg.limiteQuantidade, Math.max(1, Math.floor(qtd) || 1));
+    it.qtd = quantidadeValida(qtd);
     mudou();
   }
 
@@ -200,9 +205,20 @@ window.BB = window.BB || {};
   }
 
   function restaurar(item, pos) {
-    if (itens.length >= cfg.limiteLinhas) return;
-    itens.splice(Math.min(pos, itens.length), 0, item);
+    const n = normalizar(item);
+    if (!n) return false;
+    // Se o cliente adicionou o mesmo produto depois de remover, junta as quantidades.
+    const igual = itens.find(i => chave(i) === chave(n));
+    if (igual) {
+      igual.qtd = Math.min(cfg.limiteQuantidade, igual.qtd + n.qtd);
+    } else {
+      if (itens.length >= cfg.limiteLinhas) return false;
+      n.id = novoId();
+      const indice = Number.isInteger(pos) ? Math.max(0, Math.min(pos, itens.length)) : itens.length;
+      itens.splice(indice, 0, n);
+    }
     mudou();
+    return true;
   }
 
   function limparTudo() {
