@@ -79,6 +79,18 @@ def main():
                 page.reload()
                 page.locator("header [data-abrir-pedido]").click()
                 expect(order.locator(".item output")).to_have_text("2")
+                page.keyboard.press("Escape")
+                order.wait_for(state="hidden")
+                # As três composições devem carregar com transparência e resolução adequada.
+                for classe in [".burger-final", ".batata__imagem", ".bebidas-final"]:
+                    imagem = page.locator(classe)
+                    imagem.evaluate("el => el.closest('[data-cena]').scrollIntoView({block: 'center'})")
+                    expect(imagem).to_be_visible()
+                    page.wait_for_function(
+                        "(seletor) => { const img = document.querySelector(seletor); return img.complete && img.naturalWidth >= 640; }",
+                        arg=classe,
+                    )
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 assert not errors, errors
                 print(f"{width}px: layout, teclado, produto, pedido e persistência OK", flush=True)
                 page.close()
