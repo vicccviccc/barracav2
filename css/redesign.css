@@ -1,0 +1,210 @@
+/* Redesign cinematográfico — referência Figma / cardápio oficial.
+   A folha original conserva a estrutura, acessibilidade e o comportamento dos diálogos. */
+:root {
+  --amarelo:#f2b90f; --creme:#fff4dd; --tinta:#191410; --tinta-2:#625649;
+  --branco:#fffaf1; --linha:#d8c9b2; --raio:6px;
+  --carvao:#14110f; --vermelho:#b71919; --ouro:#ffc43e;
+  --titulo: "Lora", Georgia, serif;
+  --topo-h:72px; --abas-h:68px;
+}
+body {background:var(--creme); color:var(--tinta); font-size:1rem;}
+.container,.topo__in {max-width:1376px;padding-inline:clamp(20px,4.4vw,64px);}
+h2,h3,h4 {font-weight:800;letter-spacing:-.035em;}
+.btn {border-radius:4px;border-width:1px;min-height:50px;box-shadow:none;padding-inline:22px;}
+.btn--amarelo {background:var(--amarelo);color:#17120b;border-color:var(--amarelo);box-shadow:none;}
+.btn--amarelo:hover {background:#ffd259;box-shadow:0 6px 20px #f2b90f20;}
+.btn--escuro {background:var(--carvao);color:var(--creme);border-color:var(--carvao);box-shadow:none;}
+.btn--escuro:hover {background:#392b1d;}
+.btn--vazado {background:transparent;color:var(--creme);border-color:#a99475;}
+.btn--vazado:hover {background:#fff4dd13;}
+.btn:active {box-shadow:none;transform:translateY(1px);}
+.btn-icone {border-radius:4px;border:1px solid var(--linha);background:var(--branco);}
+.btn:focus-visible,.btn-pedido:focus-visible {border-radius:4px;}
+.topo {background:var(--carvao);color:var(--creme);border-bottom:1px solid #ffffff18;}
+.topo__in {gap:clamp(10px,2vw,28px);}
+.marca {gap:12px;}
+.marca img {border:0;border-radius:0;object-fit:contain;width:50px;height:50px;}
+.marca__nome {font-size:.92rem;letter-spacing:.025em;line-height:1.2;}
+.menu {gap:12px;}
+.menu a {font-weight:600;border-radius:4px;font-size:.94rem;}
+.menu a:hover {background:#fff4dd13;color:var(--ouro);}
+.btn-pedido {background:var(--amarelo);color:var(--tinta);border-radius:4px;min-height:48px;}
+.btn-pedido__txt {max-width:110px;opacity:1;transform:none;}
+.contador {background:#17120b;color:var(--amarelo);min-width:24px;height:24px;}
+.hero--cinema {min-height:min(820px,calc(100svh - var(--topo-h)));background:#16100b;align-items:center;overflow:hidden;isolation:isolate;}
+.hero--cinema .hero__foto {opacity:.2;filter:saturate(.65);z-index:-3;}
+.hero--cinema .hero__foto img {object-position:center 42%;}
+.hero--cinema::before {z-index:-2;background:linear-gradient(90deg,#15110ff7 0%,#15110fe8 38%,#15110f80 76%,#15110fbe 100%),linear-gradient(0deg,#15110f 0%,transparent 30%);}
+.hero--cinema::after {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 75% 38%,#b0601b42 0%,#80340024 24%,transparent 60%);mix-blend-mode:screen;}
+.hero--cinema .hero__cont {display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);align-items:center;justify-items:stretch;gap:clamp(16px,3vw,48px);padding-block:clamp(38px,5vw,76px);}
+.hero__texto {min-width:0;position:relative;z-index:2;}
+.selo-tradicao {font-size:.78rem;font-weight:800;letter-spacing:.19em;color:var(--ouro);display:flex;align-items:center;gap:10px;margin-bottom:24px;}
+.selo-tradicao span {color:#e4472c;}
+.letreiro {font-family:Georgia,"Lora",serif;font-weight:900;font-size:clamp(3.3rem,6.3vw,6.5rem);line-height:.95;letter-spacing:-.065em;color:var(--creme);text-shadow:0 8px 24px #0008;}
+.letreiro strong {display:block;color:var(--amarelo);font-size:1.28em;letter-spacing:-.08em;margin-top:8px;}
+.hero--cinema .hero__frase {font:400 clamp(1.05rem,1.8vw,1.38rem)/1.5 var(--corpo);color:#f1e5d5;max-width:31ch;margin:26px 0 22px;text-shadow:none;}
+.hero__acoes {gap:10px;}
+.hero__nota {font-size:.82rem;color:#d8c7b0;margin:24px 0 0;}
+.cena-hero {margin:0;min-width:0;display:grid;justify-items:center;position:relative;}
+.cena-hero::before {content:"";position:absolute;inset:10% 4% 20%;background:radial-gradient(ellipse,#ed9c2040,transparent 66%);filter:blur(24px);pointer-events:none;}
+.cena-burger {position:relative;width:100%;max-width:680px;aspect-ratio:640/660;perspective:1000px;transform-origin:center;transition:transform .18s ease-out;}
+.cena-burger::before {content:"";position:absolute;bottom:8%;left:22%;right:22%;height:8%;background:#0007;filter:blur(20px);border-radius:50%;}
+.camada {position:absolute;width:100%;height:auto;left:0;max-width:none;filter:drop-shadow(0 5px 4px #0003);pointer-events:none;}
+.camada--1 {top:5.303%;}.camada--2 {top:21.667%;}.camada--3 {top:33.03%;}.camada--4 {top:42.348%;}.camada--5 {top:54.318%;}.camada--6 {top:64.545%;}.camada--7 {top:80%;}
+.cena-hero figcaption,.bebidas__visual figcaption,.batata__visual figcaption {font-size:.73rem;letter-spacing:.07em;text-transform:uppercase;color:#cdbba4;text-align:center;}
+.faixa {background:#21180f;color:var(--creme);border-bottom:3px solid var(--amarelo);font-size:.9rem;letter-spacing:.02em;padding:18px 20px;}
+.rotulo {color:#8d291e;background:none;border:0;border-radius:0;padding:0;letter-spacing:.13em;font-size:.77rem;}
+.destaque {padding-block:clamp(56px,8vw,114px);background:var(--creme);}
+.destaque__grade {gap:clamp(28px,5vw,72px);}
+.destaque__foto,.local__foto {width:100%;max-width:none;border:0;border-radius:4px;box-shadow:0 18px 38px #28160020;overflow:hidden;}
+.destaque__foto img {aspect-ratio:4/4;object-fit:cover;}
+.destaque h2,.local h2 {font-size:clamp(2rem,4.4vw,4rem);line-height:1.04;letter-spacing:-.055em;text-transform:none;}
+.ingredientes {gap:8px;margin-block:24px;}
+.ingredientes li {border:1px solid #cbb896;border-radius:3px;background:#fff8e9;font-weight:600;padding:8px 12px;}
+.cardapio {background:var(--creme);padding:0 0 clamp(48px,6vw,90px);}
+.cardapio__cab {max-width:none;background:var(--carvao);color:var(--creme);padding:clamp(48px,7vw,96px) max(20px,calc((100% - 1250px)/2));margin-bottom:0;}
+.cardapio__cab .rotulo {color:var(--amarelo);margin-bottom:16px;font-weight:800;}
+.cardapio__cab h2 {font-size:clamp(2.8rem,6vw,6rem);line-height:1.04;letter-spacing:-.06em;text-transform:none;}
+.cardapio__cab p:not(.rotulo) {font-weight:400;color:#ebdfcd;font-size:1rem;}
+.abas {background:var(--creme);border-bottom:1px solid #d8c9b2;gap:9px;padding:12px max(20px,calc((100% - 1250px)/2));margin-bottom:42px;}
+.aba {border:1px solid #d2c2a5;background:transparent;border-radius:4px;font-size:.9rem;padding-inline:15px;}
+.aba[aria-current=true],.aba:hover {background:var(--amarelo);color:var(--tinta);border-color:var(--amarelo);}
+.categoria {margin-bottom:clamp(48px,6vw,90px);}
+.categoria__titulo {font-size:clamp(1.8rem,3vw,2.9rem);letter-spacing:-.04em;line-height:1.12;margin-bottom:24px;text-transform:none;}
+.categoria__titulo::after {border-bottom:1px solid currentColor;opacity:.18;}
+.grade {gap:clamp(16px,2vw,26px);}
+.cartao {background:#fff9ea;border:1px solid #d9cbb5;border-radius:4px;box-shadow:0 5px 20px #35230608;min-width:0;transition:transform .22s ease,box-shadow .22s ease;}
+.cartao__foto {border:0;overflow:hidden;}
+.cartao__foto img {transition:transform .45s cubic-bezier(.2,.7,.2,1);aspect-ratio:3/2;}
+.cartao__corpo {padding:20px;gap:16px;}
+.cartao__nome {font-size:clamp(1.2rem,1.8vw,1.65rem);text-transform:none;line-height:1.16;}
+.cartao__topo {align-items:center;flex-wrap:wrap;gap:8px;}
+.cartao .preco {padding:0;background:none;border:0;border-radius:0;color:#542c10;font-size:1.07rem;}
+.cartao__desc {font-size:.93rem;line-height:1.58;}
+.cartao .btn {background:var(--amarelo);color:#191410;border-color:var(--amarelo);min-height:48px;margin-top:auto;}
+.cartao .btn:hover {background:#ffd259;}
+@media (hover:hover) and (pointer:fine) {
+  .cartao:hover {transform:translateY(-5px);box-shadow:0 16px 35px #35230617;}
+  .cartao:hover .cartao__foto img {transform:scale(1.045);}
+}
+#especiais .cartao {background:transparent;}
+#batata {padding:clamp(24px,4vw,52px);background:#f2b90f;border-radius:4px;}
+#batata .categoria__titulo::after {opacity:.4;}
+.batata__grade {display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:30px;align-items:center;}
+.batata__grade .grade {grid-template-columns:1fr;}
+.batata__grade .cartao {background:#fff4dd;border-color:#b88927;}
+.batata__visual {margin:0;min-width:0;text-align:center;}
+.batata__arte {overflow:hidden;border-radius:4px;max-width:300px;margin:0 auto 10px;box-shadow:0 18px 30px #3f240c30;}
+.batata__imagem {display:block;width:100%;height:auto;aspect-ratio:132/139;transition:transform .5s ease;}
+.batata__arte:hover .batata__imagem {transform:scale(1.045);}
+.batata__visual figcaption {color:#553914;}
+#bebidas {color:var(--creme);background:radial-gradient(ellipse at 18% 40%,#553218 0%,#21160f 28%,#14110f 65%);padding:clamp(24px,4vw,52px);border-radius:4px;}
+.bebidas__grade {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,55px);align-items:center;}
+.bebidas__visual {margin:0;min-width:0;}
+.bebidas__visual .rotulo {color:var(--amarelo);}
+.cena-titulo {font:800 clamp(2rem,4vw,3.8rem)/1.02 var(--titulo);letter-spacing:-.055em;margin:8px 0 0;}
+.cena-bebidas {position:relative;aspect-ratio:1/1;perspective:900px;transition:transform .18s ease-out;isolation:isolate;}
+.cena-bebidas::before {content:"";position:absolute;inset:20% 8% 8%;z-index:-1;background:radial-gradient(ellipse,#ca781c33,transparent 65%);}
+.cena-bebidas img {position:absolute;width:43%;height:auto;object-fit:contain;filter:drop-shadow(0 14px 12px #0006);pointer-events:none;}
+.cena-bebidas .bebida--agua {left:1%;top:10%;width:42%;}
+.cena-bebidas .bebida--refrigerante {right:3%;top:0;width:52%;}
+.cena-bebidas .bebida--suco {left:7%;top:43%;width:43%;}
+.cena-bebidas .bebida--lata {left:38%;top:43%;width:40%;}
+.bebidas__visual figcaption {text-align:left;}
+#bebidas .lista {border:0;border-radius:0;background:transparent;box-shadow:none;padding:0;}
+#bebidas .linha {border-bottom:1px solid #fff4dd25;gap:10px;}
+#bebidas .linha__info {color:var(--creme);font-weight:500;}
+#bebidas .linha__pontos {border:0;}
+#bebidas .linha .preco {color:var(--creme);font-weight:800;}
+#bebidas .btn-mais {background:var(--amarelo);color:var(--tinta);border-radius:4px;width:44px;height:44px;}
+.sobremesas {background:var(--vermelho);color:var(--creme);padding:clamp(24px,4vw,48px);border-radius:4px;display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:0;}
+.sobremesas .categoria__titulo {margin-bottom:8px;}
+.sobremesas .categoria__titulo::after {display:none;}
+.sobremesas p {margin:0;}
+.sobremesas .btn {flex:none;}
+.local {background:#fffaf0;padding-block:clamp(56px,8vw,104px);}
+.local__foto img {aspect-ratio:4/5;}
+.local__info {min-width:0;}
+.horarios li {border-bottom:1px solid var(--linha);}
+.rodape {background:var(--carvao);border-top:4px solid var(--amarelo);padding-block:52px 26px;}
+.rodape__grade {max-width:1376px;}
+.rodape__marca img {width:126px;}
+.rodape__fim {color:#cdbba4;}
+/* Fluxo funcional: mantém dialogs nativos, foco, teclado, estados e ações. */
+dialog.folha {background:var(--branco);color:var(--tinta);border-color:#c7b99f;}
+dialog.folha::backdrop {background:#0c0907b8;}
+.folha__cab {background:var(--carvao);color:var(--creme);border:0;}
+.folha__cab h2 {font-size:clamp(1.15rem,2vw,1.55rem);letter-spacing:-.015em;text-transform:none;}
+.folha__cab .btn-icone {background:var(--creme);color:var(--tinta);}
+.folha__rodape {background:var(--branco);border-top:1px solid var(--linha);box-shadow:0 -8px 24px #2816000c;}
+.folha__foto {border:0;}
+.folha__foto img {aspect-ratio:3/2;}
+.escolha,.campo,.qtd,.entrega,.erro-msg {border-radius:4px;border-width:1px;}
+.escolha:has(input:checked) {background:#ffefbf;border-color:#bc8d1a;}
+.escolha input {accent-color:#77500d;}
+.fixos {background:#f1e4cc;border-left:3px solid #d59f1d;padding:12px;}
+.qtd button {border-radius:3px;}
+.item {border-bottom:1px solid var(--linha);}
+.item__nome {text-transform:none;}
+.campo-rotulo,legend {text-transform:none;letter-spacing:-.01em;font-weight:700;}
+.linha-valor--total {font-size:1.55rem;color:#2d1c0b;}
+.aviso__caixa,.aviso.aviso--dentro .aviso__caixa {border-radius:5px;border-width:1px;box-shadow:0 8px 24px #0002;}
+.aviso__acao,.teclado-fechar {border-radius:4px;border-width:1px;}
+@media(min-width:700px) {
+  :root{--topo-h:80px;}
+  dialog.folha {border-radius:8px;border-width:1px;}
+  dialog.folha--lateral {border-radius:8px 0 0 8px;width:min(520px,100vw);}
+}
+@media(min-width:860px) {
+  .destaque__grade,.local__grade {grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+}
+@media(max-width:859px) {
+  .menu {display:flex;gap:0;}
+  .menu a {padding:10px 7px;font-size:.86rem;}
+  .menu .menu-inicio,.menu a[href="#localizacao"] {display:none;}
+  .hero--cinema .hero__cont {gap:16px;}
+  .hero__nota {display:none;}
+  .letreiro {font-size:clamp(2.8rem,6.6vw,5rem);}
+  .bebidas__grade {grid-template-columns:1fr;}
+  .cena-bebidas {max-width:380px;margin:auto;}
+}
+@media(max-width:699px) {
+  :root {--topo-h:68px;}
+  .marca__nome {display:none;}
+  .marca img {width:44px;height:44px;}
+  .topo__in {gap:8px;}
+  .btn-pedido {padding-inline:12px;font-size:.85rem;}
+  .btn-pedido .icon {width:18px;}
+  .hero--cinema {min-height:0;}
+  .hero--cinema .hero__cont {grid-template-columns:1fr;padding-block:34px 22px;gap:10px;}
+  .hero--cinema::before {background:linear-gradient(180deg,#15110ff5 0%,#15110feb 25%,#15110f83 72%,#15110ff0 100%);}
+  .hero--cinema::after {background:radial-gradient(ellipse at 50% 72%,#b0601b55,transparent 55%);}
+  .selo-tradicao {margin-bottom:18px;font-size:.7rem;letter-spacing:.13em;}
+  .letreiro {font-size:clamp(2.7rem,10vw,4rem);line-height:1;}
+  .hero--cinema .hero__frase {margin:20px 0 18px;font-size:1.02rem;}
+  .hero__acoes {flex-wrap:nowrap;gap:8px;}
+  .hero__acoes .btn {flex:1;min-width:0;font-size:.86rem;padding-inline:8px;min-height:48px;}
+  .hero__acoes .icon {width:17px;}
+  .cena-burger {max-width:480px;}
+  .cena-hero figcaption {font-size:.63rem;}
+  .faixa {font-size:.82rem;gap:4px 12px;}
+  .cardapio__cab {padding:42px 20px;}
+  .abas {padding-inline:20px;margin-bottom:28px;}
+  .categoria {margin-bottom:42px;}
+  .cartao__corpo {padding:17px;}
+  .cartao__nome {font-size:1.45rem;}
+  .cartao__topo {flex-wrap:nowrap;}
+  .batata__grade {grid-template-columns:1fr;gap:18px;}
+  .batata__arte {max-width:210px;}
+  #batata,#bebidas {padding:20px 16px;}
+  #bebidas .linha__info {font-size:.9rem;}
+  #bebidas .linha .preco {font-size:.94rem;}
+  .sobremesas {flex-direction:column;align-items:stretch;text-align:left;gap:16px;}
+  .sobremesas .btn {white-space:normal;}
+  .local__foto img {aspect-ratio:4/3;}
+  .rodape {padding-block:36px 24px;}
+}
+@media(max-width:380px){.btn-pedido{padding-inline:9px;gap:5px;}.hero__acoes .btn{font-size:.8rem;}.cartao__nome{font-size:1.25rem;}.cartao__topo{gap:5px;}}
+@media(prefers-reduced-motion:reduce){
+  .cena-burger,.cena-bebidas,.cartao,.cartao__foto img,.batata__imagem{transition:none!important;animation:none!important;transform:none!important;}
+}
