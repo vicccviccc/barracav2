@@ -7,15 +7,17 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Barraca do Baiano</title>
   <meta name="description" content="Veja o cardápio da Barraca do Baiano, monte seu pedido e envie pelo WhatsApp.">
-  <meta name="theme-color" content="#F2B90F">
+  <meta name="theme-color" content="#14110f">
   <link rel="icon" type="image/png" sizes="48x48" href="assets/logo/favicon-baiano.png">
   <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon-baiano.png">
   <link rel="preload" href="assets/fonts/lora-var.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/redesign.css">
   <script src="js/config.js" defer></script>
   <script src="js/cardapio.js" defer></script>
   <script src="js/carrinho.js" defer></script>
   <script src="js/app.js" defer></script>
+  <script src="js/cenas.js" defer></script>
 </head>
 <body>
 
@@ -42,6 +44,7 @@
       <span class="marca__nome">Barraca do Baiano</span>
     </a>
     <nav class="menu" aria-label="Principal">
+      <a class="menu-inicio" href="#inicio">Início</a>
       <a href="#cardapio">Cardápio</a>
       <a href="#localizacao">Localização</a>
     </nav>
@@ -56,30 +59,34 @@
 <main id="conteudo">
 
   <!-- INÍCIO -->
-  <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+  <section class="hero hero--cinema" id="inicio" aria-labelledby="hero-titulo">
     <picture class="hero__foto">
-      <source media="(max-width: 700px)"
-              srcset="assets/lanchonete/barraca-retrato-600.webp 600w, assets/lanchonete/barraca-retrato-900.webp 900w"
-              sizes="100vw">
-      <img src="assets/lanchonete/barraca-1920.webp"
-           srcset="assets/lanchonete/barraca-1280.webp 1280w, assets/lanchonete/barraca-1920.webp 1920w"
-           sizes="100vw" width="1920" height="1080" fetchpriority="high"
-           alt="A Barraca do Baiano: balcão amarelo de onde saem os lanches e mesas brancas ao lado">
+      <source media="(max-width: 700px)" srcset="assets/lanchonete/barraca-retrato-600.webp">
+      <img src="assets/lanchonete/barraca-1280.webp" width="1280" height="720" alt="" decoding="async">
     </picture>
     <div class="container hero__cont">
-      <h1 id="hero-titulo" class="hero__logo">
-        <img src="assets/logo/logo-640.webp"
-             srcset="assets/logo/logo-360.webp 360w, assets/logo/logo-640.webp 640w"
-             sizes="(max-width: 700px) 240px, 340px" width="640" height="640" alt="Barraca do Baiano">
-      </h1>
-      <p class="hero__frase">Monte seu pedido aqui e envie pelo WhatsApp.</p>
-      <div class="hero__acoes">
-        <a class="btn btn--amarelo" href="#cardapio">Fazer pedido</a>
-        <a class="btn btn--vazado" href="#localizacao" data-link-maps>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>
-          Como chegar
-        </a>
+      <div class="hero__texto">
+        <p class="selo-tradicao"><span aria-hidden="true">★</span> DESDE 1988 <span aria-hidden="true">★</span></p>
+        <h1 id="hero-titulo" class="letreiro">BARRACA DO <strong>BAIANO</strong></h1>
+        <p class="hero__frase">Monte seu pedido aqui e envie pelo WhatsApp.</p>
+        <div class="hero__acoes">
+          <a class="btn btn--amarelo" href="#cardapio">Fazer pedido <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
+          <a class="btn btn--vazado" href="#localizacao" data-link-maps><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Como chegar</a>
+        </div>
+        <p class="hero__nota">Escolha seus lanches, personalize e envie seu pedido.</p>
       </div>
+      <figure class="cena-hero">
+        <div class="cena-burger" data-cena="burger" aria-hidden="true">
+          <img class="camada camada--7" src="assets/cena/pao-inferior.png" width="640" height="56" alt="">
+          <img class="camada camada--6" src="assets/cena/tomate-alface.png" width="640" height="88" alt="">
+          <img class="camada camada--5" src="assets/cena/carne.png" width="640" height="54" alt="">
+          <img class="camada camada--4" src="assets/cena/queijo-presunto.png" width="640" height="65" alt="">
+          <img class="camada camada--3" src="assets/cena/ovo.png" width="640" height="48" alt="">
+          <img class="camada camada--2" src="assets/cena/palha.png" width="640" height="61" alt="">
+          <img class="camada camada--1" src="assets/cena/pao-superior.png" width="640" height="94" alt="" fetchpriority="high">
+        </div>
+        <figcaption>Montagem ilustrativa <span aria-hidden="true">·</span> 2.5D</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -110,7 +117,8 @@
   <!-- CARDÁPIO -->
   <section class="cardapio" id="cardapio" tabindex="-1" aria-labelledby="cardapio-titulo">
     <div class="container cardapio__cab">
-      <h2 id="cardapio-titulo">Cardápio</h2>
+      <p class="rotulo">Desde 1988 · Cardápio oficial</p>
+      <h2 id="cardapio-titulo">Escolha seu lanche.</h2>
       <p>Escolha o lanche, ajuste do seu jeito e envie o pedido pelo WhatsApp. A Barraca do Baiano confirma preço e disponibilidade na conversa.</p>
     </div>
     <nav class="abas" id="abas" aria-label="Categorias do cardápio"></nav>
@@ -131,7 +139,7 @@
       </figure>
       <div class="local__info">
         <p class="rotulo">Contato</p>
-        <h2 id="local-titulo">Localização e contato</h2>
+        <h2 id="local-titulo">A gente se vê na barraca.</h2>
 
         <div class="info-bloco">
           <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg> Horário</h3>

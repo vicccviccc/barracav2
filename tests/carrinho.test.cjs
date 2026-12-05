@@ -124,3 +124,25 @@ test("continua funcionando com armazenamento inválido", () => {
   assert.equal(c.adicionar({ produtoId: "x-baiano" }).ok, true);
   assert.equal(c.quantidade(), 1);
 });
+
+test("cardápio atualizado e cenário de R$ 60 com troco", () => {
+  const c = criarCarrinho();
+  assert.equal(c.produto("refri-600").preco, 900);
+  assert.equal(c.produto("refri-1l").preco, 1000);
+  assert.equal(c.produto("refri-2l").preco, 2000);
+  assert.equal(c.produto("refri-ks-200").nome, "Refrigerante 250ml");
+  assert.equal(c.adicionar({ produtoId: "x-tudo", qtd: 2, removidos: ["tomate","pão"], extras: ["ovo"] }).ok, true);
+  assert.equal(c.adicionar({ produtoId: "refri-1l", qtd: 1 }).ok, true);
+  assert.equal(c.total(), 6000);
+  assert.deepEqual([...c.itens[0].removidos], ["tomate"]);
+  assert.equal(c.adicionar({ produtoId: "sobremesas" }).ok, false);
+  c.definirNomeCliente("Cliente teste");
+  c.definirTipoEntrega("delivery");
+  c.definirEnderecoEntrega("Rua de teste");
+  c.definirPagamento("dinheiro");
+  c.definirPrecisaTroco(true);
+  c.definirTrocoPara(5000);
+  assert.equal(c.linkWhatsApp().erro, "troco-valor");
+  c.definirTrocoPara(10000);
+  assert.equal(new URL(c.linkWhatsApp().url).hostname, "wa.me");
+});
