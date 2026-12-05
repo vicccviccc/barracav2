@@ -280,22 +280,14 @@
           h("p", { class: "rotulo", text: "Bebidas" }),
           h("p", { class: "cena-titulo", text: "Para acompanhar." }),
           h("div", { class: "cena-bebidas", "data-cena": "bebidas", "aria-hidden": "true" },
-            ...["agua", "refrigerante", "suco", "lata"].map(nome => h("img", { class: "bebida--" + nome, src: "assets/cena/" + nome + ".png", width: "300", height: "450", alt: "", loading: "lazy", decoding: "async" }))),
+            h("img", { class: "bebidas-final recurso-final", "data-recurso": "bebidas-final.webp", width: "800", height: "800", alt: "", hidden: true, decoding: "async" })),
           h("figcaption", { text: "Composição ilustrativa. Marcas e sabores sob consulta." }));
         corpo = h("div", { class: "bebidas__grade" }, figura, conteudo);
       }
       if (cat.id === "batata") {
-        const quadro = h("div", { class: "batata__arte", "aria-hidden": "true" });
-        const svg = document.createElementNS(SVGNS, "svg");
-        svg.setAttribute("viewBox", "293 532 132 139");
-        svg.setAttribute("class", "batata__imagem");
-        const img = document.createElementNS(SVGNS, "image");
-        img.setAttribute("href", "assets/cena/cardapio-oficial.png");
-        img.setAttribute("width", "512");
-        img.setAttribute("height", "768");
-        svg.append(img);
-        quadro.append(svg);
-        corpo = h("div", { class: "batata__grade" }, h("figure", { class: "batata__visual" }, quadro, h("figcaption", { text: "Imagem ilustrativa do cardápio oficial." })), conteudo);
+        const quadro = h("div", { class: "batata__arte", "data-cena": "batata", "aria-hidden": "true" },
+          h("img", { class: "batata__imagem recurso-final", "data-recurso": "batata-final.webp", width: "800", height: "800", alt: "", hidden: true, decoding: "async" }));
+        corpo = h("div", { class: "batata__grade" }, h("figure", { class: "batata__visual" }, quadro, h("figcaption", { text: "Imagem ilustrativa." })), conteudo);
       }
       lista.append(h("section", { class: "categoria", id: cat.id, "aria-labelledby": "t-" + cat.id }, titulo, corpo));
     });

@@ -76,7 +76,7 @@ window.BB = window.BB || {};
     { id: "refri-600", nome: "Refrigerante 600ml", preco: 900 },
     { id: "refri-1l", nome: "Refrigerante 1L", preco: 1000 },
     { id: "refri-2l", nome: "Refrigerante 2L", preco: 2000 },
-    { id: "suco-extra", nome: "Suco da fruta", preco: 300 },
+    { id: "suco-extra", nome: "Suco de maracujá", preco: 300 },
   ];
 
   BB.cardapio = {

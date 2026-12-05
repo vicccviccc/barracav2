@@ -146,3 +146,5 @@ test("cardápio atualizado e cenário de R$ 60 com troco", () => {
   c.definirTrocoPara(10000);
   assert.equal(new URL(c.linkWhatsApp().url).hostname, "wa.me");
 });
+
+test("suco de maracujá mantém o valor de R$ 3", () => { const c = criarCarrinho(); assert.equal(c.produto("suco-extra").nome, "Suco de maracujá"); assert.equal(c.adicionar({ produtoId: "suco-extra" }).ok, true); assert.equal(c.total(), 300); });

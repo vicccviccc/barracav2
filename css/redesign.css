@@ -208,3 +208,19 @@ dialog.folha::backdrop {background:#0c0907b8;}
 @media(prefers-reduced-motion:reduce){
   .cena-burger,.cena-bebidas,.cartao,.cartao__foto img,.batata__imagem{transition:none!important;animation:none!important;transform:none!important;}
 }
+
+/* Acabamento dos recursos: não usar o recorte do impresso ou embalagens sem rótulo. */
+.cena-burger {aspect-ratio:640/660;isolation:isolate;}
+.camada--1 {z-index:7}.camada--2 {z-index:6}.camada--3 {z-index:5}.camada--4 {z-index:4}.camada--5 {z-index:3}.camada--6 {z-index:2}.camada--7 {z-index:1}
+.camada {filter:drop-shadow(0 3px 3px #0003);}
+.cena-burger::before {bottom:10%;}
+.burger-final {position:absolute;z-index:9;inset:8% 9% auto;width:82%;height:auto;opacity:0;filter:drop-shadow(0 18px 15px #0005);pointer-events:none;}
+.batata__arte {overflow:visible;background:transparent;box-shadow:none;max-width:420px;min-width:0;isolation:isolate;perspective:850px;}
+.batata__imagem {width:100%;height:auto;aspect-ratio:1;filter:drop-shadow(0 18px 14px #5b350b44);}
+.cena-bebidas {aspect-ratio:1;}
+.cena-bebidas .bebidas-final {position:relative;width:100%;height:auto;filter:drop-shadow(0 18px 16px #0005);}
+.bebidas__visual.sem-recurso .cena-bebidas,.bebidas__visual.sem-recurso figcaption,.batata__visual.sem-recurso {display:none;}
+.batata__grade:has(.batata__visual.sem-recurso) {grid-template-columns:1fr;}
+.bebidas__grade:has(.sem-recurso) {grid-template-columns:1fr;}
+@media(max-width:699px){.batata__arte{max-width:300px;}.cena-bebidas{max-width:360px;}.burger-final{width:86%;inset:7% 7% auto;}}
+@media(prefers-reduced-motion:reduce){.burger-final,.bebidas-final,.batata__imagem{transform:none!important;}}
