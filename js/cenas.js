@@ -7,6 +7,7 @@
   const aberto = [35,143,218,279.5,358.5,426,528];
   const fechado = [134,219,273,314,374,422,504];
   let frame = 0;
+  const visiveis = new Set(cenas);
   // Carrega o novo recurso somente quando disponível. Não mostra ícone quebrado.
   // A montagem antiga permanece funcional como alternativa enquanto o recurso não existe.
   document.querySelectorAll("[data-recurso]").forEach(img => {
@@ -30,7 +31,6 @@
       observer.observe(cena);
     }
   });
-  const visiveis = new Set(cenas);
   function desenhar() {
     frame = 0;
     for (const cena of cenas) {
@@ -65,7 +65,11 @@
   }
   addEventListener("scroll", pedir, {passive:true});
   addEventListener("resize", pedir, {passive:true});
-  reduzido.addEventListener?.("change", pedir);
+  function atualizarPreferencia() {
+    if (reduzido.matches) cenas.forEach(c => { c.style.transform = ""; });
+    pedir();
+  }
+  reduzido.addEventListener?.("change", atualizarPreferencia);
   if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
     cenas.forEach(c => {
       c.addEventListener("pointermove", e => {
