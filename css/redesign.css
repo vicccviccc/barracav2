@@ -229,3 +229,13 @@ dialog.folha::backdrop {background:#0c0907b8;}
 .batata__arte {width:100%;aspect-ratio:1;display:grid;place-items:center;}
 .batata__arte .batata__imagem {max-width:100%;max-height:100%;object-fit:contain;}
 .bebidas__grade > *, .batata__grade > * {min-width:0;}
+
+/* Foco contrastante nas superfícies escuras, inclusive no cabeçalho. */
+.topo :focus-visible, .hero--cinema :focus-visible, #bebidas :focus-visible,
+.sobremesas :focus-visible, .folha__cab :focus-visible {
+  outline:3px solid #fff4dd;outline-offset:3px;box-shadow:0 0 0 2px #14110f;
+}
+@media (forced-colors:active) {
+  .aba[aria-current=true] {outline:2px solid Highlight;outline-offset:-2px;}
+  .btn:focus-visible,.btn-pedido:focus-visible {outline:3px solid Highlight;}
+}
