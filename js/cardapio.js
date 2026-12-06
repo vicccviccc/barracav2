@@ -64,27 +64,19 @@ window.BB = window.BB || {};
     },
   ];
 
-  /* Bebidas: sem foto, listadas em linhas. */
+  /* Cardápio oficial atualizado: 1 L tem preço único; marcas sob consulta.
+     IDs antigos preservados para recuperação do pedido na mesma aba. */
   const bebidas = [
     { id: "agua-500", nome: "Água mineral 500ml", preco: 300 },
     { id: "agua-gas-500", nome: "Água mineral c/ gás 500ml", preco: 400 },
     { id: "refri-200", nome: "Refrigerante 200ml", preco: 300 },
-    { id: "refri-ks-200", nome: "Refrigerante KS 200ml", preco: 400 },
+    { id: "refri-ks-200", nome: "Refrigerante 250ml", preco: 400 },
     { id: "refri-ks-290", nome: "Refrigerante KS 290ml", preco: 500 },
     { id: "refri-lata-350", nome: "Refrigerante lata 350ml", preco: 600 },
-    { id: "refri-600", nome: "Refrigerante 600ml", preco: 700 },
-    {
-      id: "refri-1l",
-      nome: "Refrigerante 1L",
-      tituloOpcoes: "Sabor",
-      opcoes: [
-        { id: "coca", nome: "Coca-Cola", preco: 900 },
-        { id: "pepsi", nome: "Pepsi", preco: 700 },
-        { id: "guarana", nome: "Guaraná", preco: 700 },
-      ],
-    },
-    { id: "refri-2l", nome: "Refrigerante 2L", preco: 1600 },
-    { id: "suco-extra", nome: "Suco extra", preco: 300 },
+    { id: "refri-600", nome: "Refrigerante 600ml", preco: 900 },
+    { id: "refri-1l", nome: "Refrigerante 1L", preco: 1000 },
+    { id: "refri-2l", nome: "Refrigerante 2L", preco: 2000 },
+    { id: "suco-extra", nome: "Suco de maracujá", preco: 300 },
   ];
 
   BB.cardapio = {

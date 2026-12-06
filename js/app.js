@@ -222,7 +222,7 @@
   function preencherIngredientesComuns() {
     const cat = card.categorias.find((c) => c.id === "hamburgueres");
     const [primeiro, ...resto] = cat.itens.map((i) => i.ingredientes);
-    const comuns = primeiro.filter((ing) => resto.every((l) => l.includes(ing)));
+    const comuns = primeiro.filter((ing) => ing !== "pão" && ing !== "hambúrguer" && resto.every((l) => l.includes(ing)));
     const ul = $("#ingredientes-comuns");
     comuns.forEach((ing) => ul.append(h("li", { text: cap(ing) })));
   }
@@ -238,7 +238,7 @@
 
   function cartao(p) {
     const botao = h("button", { class: "btn btn--escuro btn--bloco", type: "button", "data-produto": p.id },
-      icone("i-plus"), "Adicionar ao pedido", h("span", { class: "sr", text: ": " + p.nome }));
+      icone("i-plus"), p.ingredientes ? "Personalizar" : "Escolher tamanho", h("span", { class: "sr", text: ": " + p.nome }));
     botao.addEventListener("click", () => abrirProduto(p.id));
 
     return h("article", { class: "cartao" },
@@ -273,9 +273,34 @@
         ? h("ul", { class: "lista" }, cat.itens.map(linhaBebida))
         : h("div", { class: "grade" + (cat.itens.length <= 2 ? " grade--2" : "") }, cat.itens.map(cartao));
 
-      lista.append(h("section", { class: "categoria", id: cat.id, "aria-labelledby": "t-" + cat.id },
-        h("h3", { class: "categoria__titulo", id: "t-" + cat.id, text: cat.nome }), conteudo));
+      const titulo = h("h3", { class: "categoria__titulo", id: "t-" + cat.id, text: cat.nome });
+      let corpo = conteudo;
+      if (cat.id === "bebidas") {
+        const figura = h("figure", { class: "bebidas__visual" },
+          h("p", { class: "rotulo", text: "Bebidas" }),
+          h("p", { class: "cena-titulo", text: "Para acompanhar." }),
+          h("div", { class: "cena-bebidas", "data-cena": "bebidas", "aria-hidden": "true" },
+            h("img", { class: "bebidas-final recurso-final", "data-recurso": "bebidas-final.webp", width: "800", height: "800", alt: "", hidden: true, decoding: "async" })),
+          h("figcaption", { text: "Composição ilustrativa. Marcas e sabores sob consulta." }));
+        corpo = h("div", { class: "bebidas__grade" }, figura, conteudo);
+      }
+      if (cat.id === "batata") {
+        const quadro = h("div", { class: "batata__arte", "data-cena": "batata", "aria-hidden": "true" },
+          h("img", { class: "batata__imagem recurso-final", "data-recurso": "batata-final.webp", width: "800", height: "800", alt: "", hidden: true, decoding: "async" }));
+        corpo = h("div", { class: "batata__grade" }, h("figure", { class: "batata__visual" }, quadro, h("figcaption", { text: "Imagem ilustrativa." })), conteudo);
+      }
+      lista.append(h("section", { class: "categoria", id: cat.id, "aria-labelledby": "t-" + cat.id }, titulo, corpo));
     });
+    abas.append(h("a", { class: "aba", href: "#sobremesas", "data-aba": "sobremesas", text: "Sobremesas do dia" }));
+    const consulta = h("a", { class: "btn btn--amarelo", href: "#localizacao" }, icone("i-whatsapp", "icon--fill"), "Consultar disponibilidade");
+    if (numeroOk()) {
+      consulta.href = "https://wa.me/" + cfg.whatsapp + "?text=" + encodeURIComponent("Olá! Quais são as sobremesas do dia?");
+      consulta.target = "_blank";
+      consulta.rel = "noopener noreferrer";
+    }
+    lista.append(h("section", { class: "categoria sobremesas", id: "sobremesas", "aria-labelledby": "t-sobremesas" },
+      h("div", null, h("h3", { class: "categoria__titulo", id: "t-sobremesas", text: "Sobremesas do dia" }),
+        h("p", { text: "Consulte a disponibilidade diretamente com a barraca." })), consulta));
     observarCategorias();
   }
 

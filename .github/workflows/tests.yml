@@ -22,8 +22,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: |
-          node --check js/app.js
-          node --check js/carrinho.js
+          for arquivo in js/*.js; do node --check "$arquivo" || exit 1; done
       - run: |
           python -m pip install playwright==1.52.0
           python -m playwright install --with-deps chromium

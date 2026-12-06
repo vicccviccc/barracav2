@@ -30,6 +30,26 @@ não tem banco de dados, backend, login ou painel administrativo.
 
 a ideia foi justamente deixar o projeto mais simples e fazer o pedido ser resolvido direto pelo WhatsApp.
 
+## visual e cardápio
+
+o site tem uma identidade inspirada no cardápio oficial, com fotos originais dos lanches, composições ilustrativas em WebP e animações em camadas que acompanham a rolagem. quem prefere menos movimento tem uma versão estática das composições.
+
+os valores das bebidas foram atualizados, o suco é de maracujá e as sobremesas do dia são consultadas pelo WhatsApp, sem entrar no total do carrinho.
+
+## organização e testes
+
+- `index.html`: estrutura das páginas.
+- `css/style.css` e `css/redesign.css`: layout e identidade visual.
+- `js/cardapio.js`: produtos e preços em centavos.
+- `js/carrinho.js`: regras de pedido e armazenamento na sessão.
+- `js/app.js`: interface.
+- `js/cenas.js`: animações 2.5D.
+- `js/config.js`: horários, localização e contato (número ainda pendente de confirmação).
+
+para testar localmente, rode `python -m http.server 8000` e abra `http://localhost:8000`.
+
+`node --test tests/carrinho.test.cjs` verifica os cálculos e as regras do pedido. os testes de navegador usam Playwright e não enviam pedidos reais.
+
 ## responsividade
 
 também tentei deixar o site funcionando bem tanto no computador quanto no celular, já que provavelmente a maioria das pessoas vai acessar o cardápio pelo telefone.
