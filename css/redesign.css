@@ -224,3 +224,8 @@ dialog.folha::backdrop {background:#0c0907b8;}
 .bebidas__grade:has(.sem-recurso) {grid-template-columns:1fr;}
 @media(max-width:699px){.batata__arte{max-width:300px;}.cena-bebidas{max-width:360px;}.burger-final{width:86%;inset:7% 7% auto;}}
 @media(prefers-reduced-motion:reduce){.burger-final,.bebidas-final,.batata__imagem{transform:none!important;}}
+
+/* Mantém o espaço da imagem antes do carregamento para evitar saltos na página. */
+.batata__arte {width:100%;aspect-ratio:1;display:grid;place-items:center;}
+.batata__arte .batata__imagem {max-width:100%;max-height:100%;object-fit:contain;}
+.bebidas__grade > *, .batata__grade > * {min-width:0;}
