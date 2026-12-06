@@ -148,3 +148,24 @@ test("cardápio atualizado e cenário de R$ 60 com troco", () => {
 });
 
 test("suco de maracujá mantém o valor de R$ 3", () => { const c = criarCarrinho(); assert.equal(c.produto("suco-extra").nome, "Suco de maracujá"); assert.equal(c.adicionar({ produtoId: "suco-extra" }).ok, true); assert.equal(c.total(), 300); });
+
+test("pedido salvo antes do reajuste recupera bebidas com os valores atuais", () => {
+  const dados = new Map([["bb-pedido-v1", JSON.stringify({
+    itens: [
+      {produtoId:"refri-1l",opcaoId:"pepsi",qtd:2,preco:700},
+      {produtoId:"refri-600",qtd:1,preco:700},
+      {produtoId:"suco-extra",qtd:1,preco:300}
+    ]
+  })]]);
+  const c = criarCarrinho(dados);
+  assert.equal(c.quantidade(),4);
+  assert.equal(c.total(),3200);
+  assert.equal(c.itens[0].opcaoId,null);
+});
+test("bebidas e batatas compartilham o carrinho sem aceitar extras indevidos", () => {
+  const c = criarCarrinho();
+  assert.equal(c.adicionar({produtoId:"refri-2l",extras:["ovo"],qtd:1}).ok,true);
+  assert.equal(c.adicionar({produtoId:"batata-tradicional",opcaoId:"p",qtd:1}).ok,true);
+  assert.equal(c.total(),3500);
+  assert.equal(c.itens[0].extras.length,0);
+});
