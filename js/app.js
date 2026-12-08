@@ -313,7 +313,7 @@
         if (!e.isIntersecting) return;
         $$(".aba", abas).forEach((a) => {
           const ativa = a.dataset.aba === e.target.id;
-          if (ativa) { a.setAttribute("aria-current", "true"); abas.scrollTo({ left: a.offsetLeft - 20, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }); }
+          if (ativa) { a.setAttribute("aria-current", "true"); abas.scrollTo({ left: a.offsetLeft - 20, behavior: (BB.movimentoReduzido?.() ?? window.matchMedia("(prefers-reduced-motion: reduce)").matches) ? "instant" : "smooth" }); }
           else a.removeAttribute("aria-current");
         });
       });
@@ -852,7 +852,7 @@
     const alvo = $('.btn-pedido');
     if (!alvo) return pulsar();
 
-    const reduzir = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduzir = BB.movimentoReduzido?.() ?? (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     if (reduzir || typeof alvo.animate !== 'function') {
       destacarPedido();
       return;

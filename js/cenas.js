@@ -34,10 +34,10 @@
   function desenhar() {
     frame = 0;
     for (const cena of cenas) {
-      if (!visiveis.has(cena) && !reduzido.matches) continue;
+      if (!visiveis.has(cena) && !(BB.movimentoReduzido?.() ?? reduzido.matches)) continue;
       const r = cena.getBoundingClientRect();
       const burger = cena.dataset.cena === "burger";
-      const p = reduzido.matches ? 1 : burger
+      const p = (BB.movimentoReduzido?.() ?? reduzido.matches) ? 1 : burger
         ? limitar((window.scrollY || 0) / Math.max(240, r.height * .72))
         : limitar((innerHeight - r.top) / (innerHeight * .75 + r.height * .25));
       if (burger) {
@@ -66,14 +66,15 @@
   addEventListener("scroll", pedir, {passive:true});
   addEventListener("resize", pedir, {passive:true});
   function atualizarPreferencia() {
-    if (reduzido.matches) cenas.forEach(c => { c.style.transform = ""; });
+    if ((BB.movimentoReduzido?.() ?? reduzido.matches)) cenas.forEach(c => { c.style.transform = ""; });
     pedir();
   }
   reduzido.addEventListener?.("change", atualizarPreferencia);
+  addEventListener("bb-movimento", atualizarPreferencia);
   if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
     cenas.forEach(c => {
       c.addEventListener("pointermove", e => {
-        if (reduzido.matches) return;
+        if ((BB.movimentoReduzido?.() ?? reduzido.matches)) return;
         const r = c.getBoundingClientRect();
         c.style.transform = "perspective(1000px) rotateX(" + ((.5-(e.clientY-r.top)/r.height)*6) + "deg) rotateY(" + (((e.clientX-r.left)/r.width-.5)*8) + "deg)";
       });

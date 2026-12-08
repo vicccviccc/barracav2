@@ -1,0 +1,6 @@
+/* Motion design: efeitos progressivos, sem esconder informações essenciais. */
+.controle-movimento {font:inherit;font-size:.83rem;color:var(--creme);background:transparent;border:1px solid #b9a68d;padding:10px 14px;min-height:44px;border-radius:4px;cursor:pointer;margin:0 0 14px;}
+.controle-movimento[hidden]{display:none;}
+.controle-movimento:disabled{cursor:default;}
+html.movimento-pausado,html.movimento-pausado * {scroll-behavior:auto!important;animation:none!important;transition:none!important;}
+html.movimento-pausado *::before,html.movimento-pausado *::after {animation:none!important;transition:none!important;}
