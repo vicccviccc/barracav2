@@ -27,3 +27,8 @@ html.movimento-pausado *::before,html.movimento-pausado *::after {animation:none
 .luzes-hero span:nth-child(6){left:48%;top:82%;animation-delay:.9s;}
 @keyframes bb-particula{0%{translate:0 10px;opacity:0;}35%{opacity:.65;}100%{translate:15px -48px;opacity:0;}}
 @media(max-width:699px){.luzes-hero span:nth-child(-n+2){display:none;}.luzes-hero::before{background:radial-gradient(ellipse at 50% 74%,#e39c2638,transparent 48%);}}
+
+.montagem-controle{position:relative;margin-top:10px;min-height:44px;padding:7px 14px;border:1px solid #a99475;background:#14110f;color:var(--creme);border-radius:4px;font:600 .82rem var(--corpo);cursor:pointer;}
+.montagem-controle[hidden]{display:none;}
+.montagem-controle:disabled{opacity:.6;cursor:default;}
+.montagem-controle:hover:not(:disabled){border-color:var(--ouro);color:var(--ouro);}
