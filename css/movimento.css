@@ -68,3 +68,11 @@ html.movimento-pausado *::before,html.movimento-pausado *::after {animation:none
 .bebidas__visual .cena-titulo::after{content:"";display:block;width:42px;height:3px;background:var(--ouro);margin-top:15px;transform-origin:left;}
 .bebidas__visual.bb-revelado .cena-titulo::after{animation:bb-traco .65s .12s ease-out both;}
 @keyframes bb-traco{from{scale:0 1;}to{scale:1 1;}}
+
+/* Feedback da personalização sem interferir no preço calculado. */
+.personalizacao-resumo{margin:0 0 20px;padding:12px;border-left:3px solid var(--amarelo);background:#f5ead4;color:var(--tinta);font-size:.88rem;}
+.escolha{transition:background-color .18s,border-color .18s,box-shadow .18s;}
+.escolha:has(input:checked){box-shadow:inset 3px 0 #d4a12c;}
+.escolha--ing:has(input:not(:checked)){background:#f3e8d8;}
+@keyframes bb-valor{0%{color:#8d291e;scale:1;}45%{scale:1.07;color:#8d291e;}100%{scale:1;color:var(--tinta);}}
+.valor-alterado{display:inline-block;transform-origin:left center;animation:bb-valor .3s ease-out;}
