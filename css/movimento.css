@@ -37,3 +37,9 @@ html.movimento-pausado *::before,html.movimento-pausado *::after {animation:none
 .bb-revelado{animation:bb-entrada .62s cubic-bezier(.2,.7,.3,1) both;}
 .cartao.bb-revelado:nth-child(3n+2){animation-delay:65ms;}
 .cartao.bb-revelado:nth-child(3n){animation-delay:130ms;}
+
+.progresso-pagina{position:absolute;bottom:-1px;inset-inline:0;height:2px;pointer-events:none;background:#ffffff0a;}
+.progresso-pagina span{display:block;width:100%;height:100%;background:linear-gradient(90deg,#b71919,#ffc43e);transform:scaleX(0);transform-origin:left;}
+.topo{transition:box-shadow .24s ease,background-color .24s ease;}
+.topo--rolado{box-shadow:0 8px 24px #140e0938;}
+.aba{transition:color .2s,background-color .2s,border-color .2s;}

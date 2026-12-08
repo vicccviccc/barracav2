@@ -22,6 +22,20 @@
   });
   sistema.addEventListener?.("change", atualizar);
   atualizar();
+  const barra = document.querySelector(".progresso-pagina span");
+  let frame = 0;
+  function progresso() {
+    frame = 0;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const valor = max > 0 ? Math.max(0,Math.min(1,scrollY/max)) : 0;
+    barra.style.transform = "scaleX(" + valor + ")";
+    document.querySelector(".topo").classList.toggle("topo--rolado",scrollY > 12);
+  }
+  const pedirProgresso = () => { if (!frame) frame = requestAnimationFrame(progresso); };
+  addEventListener("scroll",pedirProgresso,{passive:true});
+  addEventListener("resize",pedirProgresso,{passive:true});
+  addEventListener("load",pedirProgresso);
+  pedirProgresso();
   // Só anima elementos que realmente entram na área visível.
   if ("IntersectionObserver" in window) {
     const entrada = new IntersectionObserver(registros => {
