@@ -1,0 +1,113 @@
+/* Motion design: efeitos progressivos, sem esconder informações essenciais. */
+.controle-movimento {font:inherit;font-size:.83rem;color:var(--creme);background:transparent;border:1px solid #b9a68d;padding:10px 14px;min-height:44px;border-radius:4px;cursor:pointer;margin:0 0 14px;}
+.controle-movimento[hidden]{display:none;}
+.controle-movimento:disabled{cursor:default;}
+html.movimento-pausado,html.movimento-pausado * {scroll-behavior:auto!important;animation:none!important;transition:none!important;}
+html.movimento-pausado *::before,html.movimento-pausado *::after {animation:none!important;transition:none!important;}
+
+/* Abertura editorial: o título, o texto e a ação aparecem em sequência. */
+@keyframes bb-entrada {from{opacity:.25;translate:0 14px;}to{opacity:1;translate:0 0;}}
+.hero__texto .selo-tradicao{animation:bb-entrada .55s ease-out both;}
+.hero__texto .letreiro{animation:bb-entrada .8s cubic-bezier(.2,.7,.3,1) .08s both;}
+.hero__texto .hero__frase{animation:bb-entrada .55s ease-out .19s both;}
+.hero__texto .hero__acoes{animation:bb-entrada .55s ease-out .28s both;}
+.hero__texto .hero__nota{animation:bb-entrada .55s ease-out .36s both;}
+.cena-hero{animation:bb-entrada .9s ease-out .08s both;}
+
+/* Luzes quentes e pequenos pontos luminosos, sem recursos externos. */
+.luzes-hero{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;}
+.luzes-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 73% 46%,#e39c262a,transparent 57%);animation:bb-luz 4s ease-in-out 2 alternate;}
+@keyframes bb-luz{from{opacity:.35;scale:.96;}to{opacity:.85;scale:1.03;}}
+.luzes-hero span{position:absolute;width:4px;height:4px;border-radius:50%;background:#f8ce75;box-shadow:0 0 10px #ffaf46;opacity:.25;animation:bb-particula 4s ease-out 2 both;}
+.luzes-hero span:nth-child(1){left:56%;top:75%;animation-delay:.2s;}
+.luzes-hero span:nth-child(2){left:68%;top:61%;animation-delay:.7s;}
+.luzes-hero span:nth-child(3){left:85%;top:80%;animation-delay:.4s;}
+.luzes-hero span:nth-child(4){left:92%;top:35%;animation-delay:1s;}
+.luzes-hero span:nth-child(5){left:78%;top:23%;animation-delay:.5s;}
+.luzes-hero span:nth-child(6){left:48%;top:82%;animation-delay:.9s;}
+@keyframes bb-particula{0%{translate:0 10px;opacity:0;}35%{opacity:.65;}100%{translate:15px -48px;opacity:0;}}
+@media(max-width:699px){.luzes-hero span:nth-child(-n+2){display:none;}.luzes-hero::before{background:radial-gradient(ellipse at 50% 74%,#e39c2638,transparent 48%);}}
+
+.montagem-controle{position:relative;margin-top:10px;min-height:44px;padding:7px 14px;border:1px solid #a99475;background:#14110f;color:var(--creme);border-radius:4px;font:600 .82rem var(--corpo);cursor:pointer;}
+.montagem-controle[hidden]{display:none;}
+.montagem-controle:disabled{opacity:.6;cursor:default;}
+.montagem-controle:hover:not(:disabled){border-color:var(--ouro);color:var(--ouro);}
+
+/* A página vai se revelando em vez de aparecer como um bloco estático. */
+.bb-revelado{animation:bb-entrada .62s cubic-bezier(.2,.7,.3,1) both;}
+.cartao.bb-revelado:nth-child(3n+2){animation-delay:65ms;}
+.cartao.bb-revelado:nth-child(3n){animation-delay:130ms;}
+
+.progresso-pagina{position:absolute;bottom:-1px;inset-inline:0;height:2px;pointer-events:none;background:#ffffff0a;}
+.progresso-pagina span{display:block;width:100%;height:100%;background:linear-gradient(90deg,#b71919,#ffc43e);transform:scaleX(0);transform-origin:left;}
+.topo{transition:box-shadow .24s ease,background-color .24s ease;}
+.topo--rolado{box-shadow:0 8px 24px #140e0938;}
+.aba{transition:color .2s,background-color .2s,border-color .2s;}
+
+/* As fotos originais recebem destaque, sem trocar as imagens dos produtos. */
+.cartao {position:relative;isolation:isolate;transition:transform .24s ease,box-shadow .24s,border-color .24s;}
+.cartao__foto {position:relative;isolation:isolate;}
+.cartao__foto::after {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(116deg,transparent 32%,#fff4dd38 49%,transparent 67%);transform:translateX(-120%);}
+@keyframes bb-brilho {from{transform:translateX(-120%);}to{transform:translateX(120%);}}
+@media(hover:hover) and (pointer:fine){
+  .cartao:hover{border-color:#ba8e42;box-shadow:0 18px 36px #4b2e1222;}
+  .cartao:hover .cartao__foto::after{animation:bb-brilho .7s ease-out both;}
+  .cartao:hover .cartao__foto img{transform:scale(1.055);}
+  .cartao:hover .cartao__nome{color:#8d291e;}
+}
+.cartao__nome{transition:color .2s;}
+.cartao:focus-within{border-color:#b48937;}
+
+/* Cada composição recebe movimento de entrada próprio e uma sombra suave. */
+@keyframes bb-produto-flutua {0%{translate:0 12px;opacity:.45;}55%{translate:0 -5px;opacity:1;}100%{translate:0 0;opacity:1;}}
+.cena-bebidas.recurso-pronto .bebidas-final{animation:bb-produto-flutua .95s cubic-bezier(.2,.7,.3,1) both;}
+.batata__arte.recurso-pronto .batata__imagem{animation:bb-produto-flutua .85s cubic-bezier(.2,.7,.3,1) both;}
+.batata__arte::before,.cena-bebidas::after{content:"";position:absolute;pointer-events:none;z-index:-1;inset:auto 12% 7%;height:12%;border-radius:50%;background:#3a220c35;filter:blur(15px);}
+.cena-bebidas::after{background:#0007;}
+.bebidas__visual .cena-titulo{position:relative;}
+.bebidas__visual .cena-titulo::after{content:"";display:block;width:42px;height:3px;background:var(--ouro);margin-top:15px;transform-origin:left;}
+.bebidas__visual.bb-revelado .cena-titulo::after{animation:bb-traco .65s .12s ease-out both;}
+@keyframes bb-traco{from{scale:0 1;}to{scale:1 1;}}
+
+/* Feedback da personalização sem interferir no preço calculado. */
+.personalizacao-resumo{margin:0 0 20px;padding:12px;border-left:3px solid var(--amarelo);background:#f5ead4;color:var(--tinta);font-size:.88rem;}
+.escolha{transition:background-color .18s,border-color .18s,box-shadow .18s;}
+.escolha:has(input:checked){box-shadow:inset 3px 0 #d4a12c;}
+.escolha--ing:has(input:not(:checked)){background:#f3e8d8;}
+@keyframes bb-valor{0%{color:#8d291e;scale:1;}45%{scale:1.07;color:#8d291e;}100%{scale:1;color:var(--tinta);}}
+.valor-alterado{display:inline-block;transform-origin:left center;animation:bb-valor .3s ease-out;}
+
+/* O pedido reage rapidamente, sem uma animação longa bloqueando o ritmo. */
+.aviso__caixa{animation:bb-aviso .24s cubic-bezier(.2,.7,.3,1) both;border-left:4px solid var(--amarelo);}
+@keyframes bb-aviso{from{opacity:.25;translate:0 8px;}to{opacity:1;translate:0 0;}}
+.btn-mais,.qtd button,.btn-icone{transition:background-color .18s,color .18s,transform .15s;}
+.btn-mais:active,.qtd button:active:not(:disabled){scale:.95;}
+.btn-pedido--chegou{box-shadow:0 0 0 4px #ffd47744;}
+
+/* Entrada visual de janelas sem deslocar botões ou alterar foco e rolagem. */
+@keyframes bb-dialog{from{opacity:.65;}to{opacity:1;}}
+dialog.folha[open]{animation:bb-dialog .18s ease-out both;}
+dialog.folha[open]::backdrop{animation:bb-dialog .2s ease-out;}
+.folha__cab{box-shadow:0 3px 12px #0001;}
+.campo{transition:border-color .18s,box-shadow .18s;}
+.campo:focus{border-color:#ac791b;box-shadow:0 0 0 2px #f2b90f38;}
+.entrega:not([hidden]),.cartao-tipo:not([hidden]),.troco:not([hidden]),.troco__valor:not([hidden]){animation:bb-dialog .18s ease-out;}
+
+/* Mais personalidade nas transições entre seções. */
+.destaque__foto,.local__foto{position:relative;isolation:isolate;}
+.destaque__foto::after,.local__foto::after{content:"";position:absolute;inset:0;border:1px solid #f2b90f55;pointer-events:none;z-index:1;}
+.destaque__foto img,.local__foto img{transition:transform .6s cubic-bezier(.2,.7,.3,1);}
+@media(hover:hover) and (pointer:fine){
+  .destaque__foto:hover img,.local__foto:hover img{transform:scale(1.035);}
+}
+.section-titulo,.categoria__titulo{overflow-wrap:anywhere;}
+.hero__acoes .btn .icon,.destaque .btn .icon{transition:translate .2s;}
+.hero__acoes a[href="#cardapio"]:hover .icon,.destaque .btn:hover .icon{translate:0 3px;}
+html.movimento-pausado .cartao:hover,html.movimento-pausado .cartao:hover img,html.movimento-pausado .destaque__foto:hover img,html.movimento-pausado .local__foto:hover img,html.movimento-pausado .btn:hover,html.movimento-pausado .btn-mais:hover{transform:none;}
+html.movimento-pausado .btn-mais:active,html.movimento-pausado .qtd button:active{scale:1;}
+html.movimento-pausado .hero__acoes .btn .icon,html.movimento-pausado .destaque .btn .icon{translate:none;}
+@media(prefers-reduced-motion:reduce){
+  .cartao:hover,.cartao:hover img,.destaque__foto:hover img,.local__foto:hover img,.btn:hover,.btn-mais:hover{transform:none;}
+  .btn-mais:active,.qtd button:active{scale:1;}
+  .hero__acoes .btn .icon,.destaque .btn .icon{translate:none;}
+}

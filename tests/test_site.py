@@ -94,6 +94,37 @@ def main():
                 assert not errors, errors
                 print(f"{width}px: layout, teclado, produto, pedido e persistência OK", flush=True)
                 page.close()
+            # Fluxo com animações ativas, reprodução da cena e preferência persistida.
+            page = browser.new_page(viewport={"width": 390, "height": 850}, reduced_motion="no-preference")
+            errors = []
+            page.on("pageerror", lambda error: errors.append(str(error)))
+            page.goto(URL)
+            montagem = page.get_by_role("button", name="Ver montagem", exact=True)
+            expect(montagem).to_be_visible()
+            montagem.click()
+            expect(page.get_by_role("button", name="Repetir montagem")).to_be_visible()
+            expect(page.locator(".burger-final")).to_have_css("opacity", "1", timeout=6000)
+            page.locator('[data-produto="x-baiano"]').click()
+            produto = page.locator("#dlg-produto")
+            ingrediente = produto.locator('input[name="ingrediente"]').first
+            ingrediente.uncheck()
+            expect(produto.locator(".personalizacao-resumo")).to_have_text("1 ingrediente retirado")
+            produto.locator('input[name="extra"]').first.check()
+            expect(produto.locator(".personalizacao-resumo")).to_have_text("1 ingrediente retirado · 1 acréscimo")
+            produto.get_by_role("button", name="Adicionar ao pedido", exact=True).click()
+            produto.wait_for(state="hidden")
+            pausa = page.locator(".controle-movimento")
+            pausa.click()
+            expect(pausa).to_have_attribute("aria-pressed", "true")
+            expect(page.locator(".montagem-controle")).to_be_disabled()
+            page.reload()
+            expect(pausa).to_have_attribute("aria-pressed", "true")
+            assert page.evaluate("document.documentElement.classList.contains('movimento-pausado')")
+            pausa.click()
+            expect(pausa).to_have_attribute("aria-pressed", "false")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            assert not errors, errors
+            page.close()
             browser.close()
     finally:
         server.terminate()

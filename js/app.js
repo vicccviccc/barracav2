@@ -313,7 +313,7 @@
         if (!e.isIntersecting) return;
         $$(".aba", abas).forEach((a) => {
           const ativa = a.dataset.aba === e.target.id;
-          if (ativa) { a.setAttribute("aria-current", "true"); abas.scrollTo({ left: a.offsetLeft - 20, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }); }
+          if (ativa) { a.setAttribute("aria-current", "true"); abas.scrollTo({ left: a.offsetLeft - 20, behavior: (BB.movimentoReduzido?.() ?? window.matchMedia("(prefers-reduced-motion: reduce)").matches) ? "instant" : "smooth" }); }
           else a.removeAttribute("aria-current");
         });
       });
@@ -376,6 +376,7 @@
     };
 
     const totalEl = h("strong");
+    const resumoPersonalizacao = h("p", { class: "personalizacao-resumo", role: "status" });
     const aviso = h("p", { class: "rodape-prod__aviso", text: "Escolha uma opção para continuar.", hidden: true });
     const ok = h("button", { class: "btn btn--amarelo btn--bloco", type: "button", text: base ? "Salvar alterações" : "Adicionar ao pedido" });
 
@@ -386,7 +387,18 @@
       return v;
     }
     function atualizar() {
-      totalEl.textContent = moeda(precoUnit() * st.qtd);
+      const novoTotal = moeda(precoUnit() * st.qtd);
+      const anterior = totalEl.textContent;
+      totalEl.textContent = novoTotal;
+      if (anterior && anterior !== novoTotal) {
+        totalEl.classList.remove("valor-alterado");
+        void totalEl.offsetWidth;
+        totalEl.classList.add("valor-alterado");
+      }
+      const partes = [];
+      if (st.removidos.size) partes.push(st.removidos.size + (st.removidos.size === 1 ? " ingrediente retirado" : " ingredientes retirados"));
+      if (st.extras.size) partes.push(st.extras.size + (st.extras.size === 1 ? " acréscimo" : " acréscimos"));
+      resumoPersonalizacao.textContent = partes.length ? partes.join(" · ") : "Sem alterações nos ingredientes.";
       const falta = !!p.opcoes && !st.opcaoId;
       ok.disabled = falta;
       aviso.hidden = !falta;
@@ -415,6 +427,7 @@
         const e = escolha("checkbox", "ingrediente", ing, !st.removidos.has(ing), cap(ing), null, "escolha--ing");
         e.input.addEventListener("change", () => {
           if (e.input.checked) st.removidos.delete(ing); else st.removidos.add(ing);
+          atualizar();
         });
         grupo.append(e.el);
       });
@@ -440,6 +453,8 @@
       });
       corpo.append(h("fieldset", null, h("legend", { text: "Acréscimos" }), grupo));
     }
+
+    if (tirar.length || (p.extras && p.extras.length)) corpo.append(resumoPersonalizacao);
 
     // quantidade
     corpo.append(h("div", { class: "qtd-linha" },
@@ -852,7 +867,7 @@
     const alvo = $('.btn-pedido');
     if (!alvo) return pulsar();
 
-    const reduzir = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduzir = BB.movimentoReduzido?.() ?? (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     if (reduzir || typeof alvo.animate !== 'function') {
       destacarPedido();
       return;
@@ -902,12 +917,15 @@
       { offset: .84, transform: pos(p3x, p3y, .72, 3), opacity: 1 },
       { transform: pos(fimX, fimY, .30, 0), opacity: .16 }
     ], {
-      duration: 2000,
+      duration: 760,
       easing: 'cubic-bezier(.22,.61,.36,1)',
       fill: 'forwards'
     });
 
+    const interromper = () => { if (BB.movimentoReduzido?.()) anim.cancel(); };
+    addEventListener('bb-movimento', interromper);
     anim.finished.catch(() => {}).finally(() => {
+      removeEventListener('bb-movimento', interromper);
       voador.remove();
       animacaoPedidoEmCurso = false;
       destacarPedido();

@@ -36,6 +36,8 @@ o site tem uma identidade inspirada no cardápio oficial, com fotos originais do
 
 os valores das bebidas foram atualizados, o suco é de maracujá e as sobremesas do dia são consultadas pelo WhatsApp, sem entrar no total do carrinho.
 
+A montagem também pode ser reproduzida pelo botão abaixo da composição. O controle de movimento no rodapé permite pausar os efeitos e guarda somente essa preferência, sem modificar os dados do pedido.
+
 ## organização e testes
 
 - `index.html`: estrutura das páginas.
@@ -43,7 +45,8 @@ os valores das bebidas foram atualizados, o suco é de maracujá e as sobremesas
 - `js/cardapio.js`: produtos e preços em centavos.
 - `js/carrinho.js`: regras de pedido e armazenamento na sessão.
 - `js/app.js`: interface.
-- `js/cenas.js`: animações 2.5D.
+- `js/cenas.js`: animações 2.5D e reprodução da montagem.
+- `js/movimento.js` e `css/movimento.css`: entradas, efeitos e controle de movimento.
 - `js/config.js`: horários, localização e contato (número ainda pendente de confirmação).
 
 para testar localmente, rode `python -m http.server 8000` e abra `http://localhost:8000`.
