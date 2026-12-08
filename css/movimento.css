@@ -57,3 +57,14 @@ html.movimento-pausado *::before,html.movimento-pausado *::after {animation:none
 }
 .cartao__nome{transition:color .2s;}
 .cartao:focus-within{border-color:#b48937;}
+
+/* Cada composição recebe movimento de entrada próprio e uma sombra suave. */
+@keyframes bb-produto-flutua {0%{translate:0 12px;opacity:.45;}55%{translate:0 -5px;opacity:1;}100%{translate:0 0;opacity:1;}}
+.cena-bebidas.recurso-pronto .bebidas-final{animation:bb-produto-flutua .95s cubic-bezier(.2,.7,.3,1) both;}
+.batata__arte.recurso-pronto .batata__imagem{animation:bb-produto-flutua .85s cubic-bezier(.2,.7,.3,1) both;}
+.batata__arte::before,.cena-bebidas::after{content:"";position:absolute;pointer-events:none;z-index:-1;inset:auto 12% 7%;height:12%;border-radius:50%;background:#3a220c35;filter:blur(15px);}
+.cena-bebidas::after{background:#0007;}
+.bebidas__visual .cena-titulo{position:relative;}
+.bebidas__visual .cena-titulo::after{content:"";display:block;width:42px;height:3px;background:var(--ouro);margin-top:15px;transform-origin:left;}
+.bebidas__visual.bb-revelado .cena-titulo::after{animation:bb-traco .65s .12s ease-out both;}
+@keyframes bb-traco{from{scale:0 1;}to{scale:1 1;}}
