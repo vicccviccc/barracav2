@@ -76,3 +76,10 @@ html.movimento-pausado *::before,html.movimento-pausado *::after {animation:none
 .escolha--ing:has(input:not(:checked)){background:#f3e8d8;}
 @keyframes bb-valor{0%{color:#8d291e;scale:1;}45%{scale:1.07;color:#8d291e;}100%{scale:1;color:var(--tinta);}}
 .valor-alterado{display:inline-block;transform-origin:left center;animation:bb-valor .3s ease-out;}
+
+/* O pedido reage rapidamente, sem uma animação longa bloqueando o ritmo. */
+.aviso__caixa{animation:bb-aviso .24s cubic-bezier(.2,.7,.3,1) both;border-left:4px solid var(--amarelo);}
+@keyframes bb-aviso{from{opacity:.25;translate:0 8px;}to{opacity:1;translate:0 0;}}
+.btn-mais,.qtd button,.btn-icone{transition:background-color .18s,color .18s,transform .15s;}
+.btn-mais:active,.qtd button:active:not(:disabled){scale:.95;}
+.btn-pedido--chegou{box-shadow:0 0 0 4px #ffd47744;}

@@ -917,12 +917,15 @@
       { offset: .84, transform: pos(p3x, p3y, .72, 3), opacity: 1 },
       { transform: pos(fimX, fimY, .30, 0), opacity: .16 }
     ], {
-      duration: 2000,
+      duration: 760,
       easing: 'cubic-bezier(.22,.61,.36,1)',
       fill: 'forwards'
     });
 
+    const interromper = () => { if (BB.movimentoReduzido?.()) anim.cancel(); };
+    addEventListener('bb-movimento', interromper);
     anim.finished.catch(() => {}).finally(() => {
+      removeEventListener('bb-movimento', interromper);
       voador.remove();
       animacaoPedidoEmCurso = false;
       destacarPedido();
