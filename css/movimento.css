@@ -83,3 +83,12 @@ html.movimento-pausado *::before,html.movimento-pausado *::after {animation:none
 .btn-mais,.qtd button,.btn-icone{transition:background-color .18s,color .18s,transform .15s;}
 .btn-mais:active,.qtd button:active:not(:disabled){scale:.95;}
 .btn-pedido--chegou{box-shadow:0 0 0 4px #ffd47744;}
+
+/* Entrada visual de janelas sem deslocar botões ou alterar foco e rolagem. */
+@keyframes bb-dialog{from{opacity:.65;}to{opacity:1;}}
+dialog.folha[open]{animation:bb-dialog .18s ease-out both;}
+dialog.folha[open]::backdrop{animation:bb-dialog .2s ease-out;}
+.folha__cab{box-shadow:0 3px 12px #0001;}
+.campo{transition:border-color .18s,box-shadow .18s;}
+.campo:focus{border-color:#ac791b;box-shadow:0 0 0 2px #f2b90f38;}
+.entrega:not([hidden]),.cartao-tipo:not([hidden]),.troco:not([hidden]),.troco__valor:not([hidden]){animation:bb-dialog .18s ease-out;}
