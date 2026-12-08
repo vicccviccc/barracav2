@@ -103,7 +103,7 @@ def main():
             expect(montagem).to_be_visible()
             montagem.click()
             expect(page.get_by_role("button", name="Repetir montagem")).to_be_visible()
-            page.wait_for_function("Number(document.querySelector('.burger-final').style.opacity) >= .99")
+            page.wait_for_function("() => Number(document.querySelector('.burger-final').style.opacity) >= .99")
             page.locator('[data-produto="x-baiano"]').click()
             produto = page.locator("#dlg-produto")
             ingrediente = produto.locator('input[name="ingrediente"]').first
