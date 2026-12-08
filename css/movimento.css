@@ -13,3 +13,17 @@ html.movimento-pausado *::before,html.movimento-pausado *::after {animation:none
 .hero__texto .hero__acoes{animation:bb-entrada .55s ease-out .28s both;}
 .hero__texto .hero__nota{animation:bb-entrada .55s ease-out .36s both;}
 .cena-hero{animation:bb-entrada .9s ease-out .08s both;}
+
+/* Luzes quentes e pequenos pontos luminosos, sem recursos externos. */
+.luzes-hero{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;}
+.luzes-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 73% 46%,#e39c262a,transparent 57%);animation:bb-luz 4s ease-in-out 2 alternate;}
+@keyframes bb-luz{from{opacity:.35;scale:.96;}to{opacity:.85;scale:1.03;}}
+.luzes-hero span{position:absolute;width:4px;height:4px;border-radius:50%;background:#f8ce75;box-shadow:0 0 10px #ffaf46;opacity:.25;animation:bb-particula 4s ease-out 2 both;}
+.luzes-hero span:nth-child(1){left:56%;top:75%;animation-delay:.2s;}
+.luzes-hero span:nth-child(2){left:68%;top:61%;animation-delay:.7s;}
+.luzes-hero span:nth-child(3){left:85%;top:80%;animation-delay:.4s;}
+.luzes-hero span:nth-child(4){left:92%;top:35%;animation-delay:1s;}
+.luzes-hero span:nth-child(5){left:78%;top:23%;animation-delay:.5s;}
+.luzes-hero span:nth-child(6){left:48%;top:82%;animation-delay:.9s;}
+@keyframes bb-particula{0%{translate:0 10px;opacity:0;}35%{opacity:.65;}100%{translate:15px -48px;opacity:0;}}
+@media(max-width:699px){.luzes-hero span:nth-child(-n+2){display:none;}.luzes-hero::before{background:radial-gradient(ellipse at 50% 74%,#e39c2638,transparent 48%);}}
