@@ -32,3 +32,8 @@ html.movimento-pausado *::before,html.movimento-pausado *::after {animation:none
 .montagem-controle[hidden]{display:none;}
 .montagem-controle:disabled{opacity:.6;cursor:default;}
 .montagem-controle:hover:not(:disabled){border-color:var(--ouro);color:var(--ouro);}
+
+/* A página vai se revelando em vez de aparecer como um bloco estático. */
+.bb-revelado{animation:bb-entrada .62s cubic-bezier(.2,.7,.3,1) both;}
+.cartao.bb-revelado:nth-child(3n+2){animation-delay:65ms;}
+.cartao.bb-revelado:nth-child(3n){animation-delay:130ms;}

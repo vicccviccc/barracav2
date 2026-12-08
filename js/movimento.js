@@ -22,4 +22,15 @@
   });
   sistema.addEventListener?.("change", atualizar);
   atualizar();
+  // Só anima elementos que realmente entram na área visível.
+  if ("IntersectionObserver" in window) {
+    const entrada = new IntersectionObserver(registros => {
+      registros.forEach(r => {
+        if (!r.isIntersecting) return;
+        if (!BB.movimentoReduzido()) r.target.classList.add("bb-revelado");
+        entrada.unobserve(r.target);
+      });
+    }, {threshold:.12});
+    document.querySelectorAll(".destaque__foto,.destaque__txt,.cardapio__cab h2,.categoria__titulo,.cartao,.bebidas__visual,.batata__visual,.sobremesas > div,.local__foto,.local__info").forEach(el => entrada.observe(el));
+  }
 })();
