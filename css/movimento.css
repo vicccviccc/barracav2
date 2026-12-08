@@ -92,3 +92,22 @@ dialog.folha[open]::backdrop{animation:bb-dialog .2s ease-out;}
 .campo{transition:border-color .18s,box-shadow .18s;}
 .campo:focus{border-color:#ac791b;box-shadow:0 0 0 2px #f2b90f38;}
 .entrega:not([hidden]),.cartao-tipo:not([hidden]),.troco:not([hidden]),.troco__valor:not([hidden]){animation:bb-dialog .18s ease-out;}
+
+/* Mais personalidade nas transições entre seções. */
+.destaque__foto,.local__foto{position:relative;isolation:isolate;}
+.destaque__foto::after,.local__foto::after{content:"";position:absolute;inset:0;border:1px solid #f2b90f55;pointer-events:none;z-index:1;}
+.destaque__foto img,.local__foto img{transition:transform .6s cubic-bezier(.2,.7,.3,1);}
+@media(hover:hover) and (pointer:fine){
+  .destaque__foto:hover img,.local__foto:hover img{transform:scale(1.035);}
+}
+.section-titulo,.categoria__titulo{overflow-wrap:anywhere;}
+.hero__acoes .btn .icon,.destaque .btn .icon{transition:translate .2s;}
+.hero__acoes a[href="#cardapio"]:hover .icon,.destaque .btn:hover .icon{translate:0 3px;}
+html.movimento-pausado .cartao:hover,html.movimento-pausado .cartao:hover img,html.movimento-pausado .destaque__foto:hover img,html.movimento-pausado .local__foto:hover img,html.movimento-pausado .btn:hover,html.movimento-pausado .btn-mais:hover{transform:none;}
+html.movimento-pausado .btn-mais:active,html.movimento-pausado .qtd button:active{scale:1;}
+html.movimento-pausado .hero__acoes .btn .icon,html.movimento-pausado .destaque .btn .icon{translate:none;}
+@media(prefers-reduced-motion:reduce){
+  .cartao:hover,.cartao:hover img,.destaque__foto:hover img,.local__foto:hover img,.btn:hover,.btn-mais:hover{transform:none;}
+  .btn-mais:active,.qtd button:active{scale:1;}
+  .hero__acoes .btn .icon,.destaque .btn .icon{translate:none;}
+}
